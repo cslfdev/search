@@ -9,9 +9,9 @@ import { penAt } from "@/lib/site";
 import { formatSite } from "@/lib/source";
 import type { SearchResult } from "@/server/exa";
 
-type ResultFeedProps = { results: SearchResult[] };
+type ResultFeedProps = { query: string; results: SearchResult[] };
 
-export function ResultFeed({ results }: ResultFeedProps) {
+export function ResultFeed({ query, results }: ResultFeedProps) {
   const { feedRef, currentIndex, goTo } = usePager();
 
   return (
@@ -19,7 +19,11 @@ export function ResultFeed({ results }: ResultFeedProps) {
       <ol ref={feedRef} className="feed">
         {results.map((result, index) => (
           <li key={result.url} data-pen={penAt(index)} className="feed-page">
-            <Result result={result} position={`${index + 1} of ${results.length}`} />
+            <Result
+              query={query}
+              result={result}
+              position={`${index + 1} of ${results.length}`}
+            />
           </li>
         ))}
       </ol>

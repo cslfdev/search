@@ -55,7 +55,11 @@
     --sources-width: 17rem;
     --tools-width: 7rem;
     --page-columns: var(--sources-width) minmax(0, 1fr) var(--tools-width);
+    --tool-button: #434d5e;
     --search-field: #1f232a;
+    --ai: #d6dce5;
+    --ai-ink: #16242b;
+    --ai-surface: color-mix(in oklab, var(--ai) 14%, #21262e);
     --selection: #e4e7ec;
     --selection-ink: #16242b;
     --stage-ink: #ffffff;
@@ -224,6 +228,15 @@
     background-color: var(--sheet);
   }
 
+  .ai-panel {
+    --loading-ink: var(--ai);
+    --sheet: var(--tool-button);
+    display: flex;
+    gap: 0.75rem;
+    background-color: var(--ai-surface);
+    animation: delayed-in 200ms ease-out;
+  }
+
   .wordmark {
     display: inline-block;
     color: var(--stage-ink);
@@ -325,12 +338,16 @@
     max-width: 100%;
     overflow: hidden;
     border-radius: 0.25em;
-    background-color: color-mix(in oklab, var(--pen) 25%, transparent);
+    background-color: color-mix(
+      in oklab,
+      var(--loading-ink, var(--pen)) 25%,
+      transparent
+    );
 
     &::after {
       display: block;
       height: 100%;
-      background-color: var(--pen);
+      background-color: var(--loading-ink, var(--pen));
       content: "";
       transform-origin: left;
       animation: draw-line 2s ease-in-out calc(var(--line, 0) * 180ms) infinite backwards;
@@ -352,7 +369,9 @@
     }
   }
 
-  .pen-button {
+  .pen-button,
+  .ai-button,
+  .quiet-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -375,6 +394,25 @@
     }
   }
 
+  .ai-button {
+    background-color: var(--ai);
+    color: var(--ai-ink);
+
+    &:hover {
+      background-color: color-mix(in oklab, var(--ai) 85%, var(--ai-ink));
+    }
+
+    &[aria-expanded="true"] {
+      background-color: var(--ai-surface);
+      color: var(--ai);
+
+      &:hover {
+        background-color: var(--tool-button);
+      }
+    }
+  }
+
+  .quiet-button,
   .page-button {
     background-color: var(--sheet, var(--color-base-100));
 

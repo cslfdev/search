@@ -29,5 +29,5 @@ export async function SearchResults({ query }: { query: string }) {
     return <Notice title={`No results for "${query}". Try different words.`} />;
   }
 
-  return <ResultFeed results={results} />;
+  return <ResultFeed query={query} results={results} />;
 }
