@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+@plugin "daisyui/theme" {
+  name: "slate";
+  default: true;
+  color-scheme: dark;
+  --color-base-100: #1a1d23;
+  --color-base-200: #242831;
+  --color-base-300: #3a404c;
+  --color-base-content: #e4e7ec;
+  --color-primary: #e4e7ec;
+  --color-primary-content: #1a1d23;
+  --color-secondary: #a5adba;
+  --color-secondary-content: #1a1d23;
+  --color-accent: #5e5426;
+  --color-accent-content: #f3f1e6;
+  --color-neutral: #3a404c;
+  --color-neutral-content: #e4e7ec;
+  --color-info: #8cc5d3;
+  --color-info-content: #1a1d23;
+  --color-success: #93c9ae;
+  --color-success-content: #1a1d23;
+  --color-warning: #dcbc7c;
+  --color-warning-content: #1a1d23;
+  --color-error: #f0a29b;
+  --color-error-content: #1a1d23;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans:
+    "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --selection: #e4e7ec;
+    --selection-ink: #16242b;
+  }
+
+  ::selection {
+    background-color: var(--selection);
+    color: var(--selection-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-base-content);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

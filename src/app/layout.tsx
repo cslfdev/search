@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "./globals.css";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import { APP_NAME } from "@/lib/site";
@@ -8,10 +10,14 @@ export const metadata: Metadata = {
   description: "Search the web and read the answers right here.",
 };
 
+export const viewport: Viewport = { colorScheme: "dark" };
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className="bg-base-100 text-base-content font-sans antialiased">
+        {children}
+      </body>
     </html>
   );
 }
