@@ -1,7 +1,9 @@
 import { z } from "zod";
 
+import { cleanTitle } from "@/lib/source";
 import { config } from "@/server/config";
 import { SEARCH_PATH, searchRequest } from "@/server/exaRequests";
+import { removeRepeatedTitle } from "@/server/resultContent";
 
 const REQUEST_TIMEOUT_IN_MS = 30_000;
 
@@ -76,10 +78,14 @@ export async function searchWeb(query: string): Promise<SearchResult[]> {
     searchResponseSchema,
   );
 
-  return results.map((result) => ({
-    url: result.url,
-    title: result.title?.trim() || result.url,
-    publishedDate: result.publishedDate ?? undefined,
-    pageText: result.text ?? "",
-  }));
+  return results.map((result) => {
+    const fullTitle = (result.title ?? "").replace(/\s+/g, " ").trim();
+    const title = cleanTitle(fullTitle, result.url) || result.url;
+    return {
+      url: result.url,
+      title,
+      publishedDate: result.publishedDate ?? undefined,
+      pageText: removeRepeatedTitle(result.text ?? "", fullTitle),
+    };
+  });
 }
