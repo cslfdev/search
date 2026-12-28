@@ -145,4 +145,27 @@
       color: var(--pen-ink);
     }
   }
+
+  .pen-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 0.875rem;
+    border-radius: 0.625rem;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 150ms ease-out;
+  }
+
+  .pen-button {
+    background-color: var(--pen);
+    color: var(--pen-ink);
+
+    &:hover {
+      background-color: color-mix(in oklab, var(--pen) 82%, var(--pen-ink));
+    }
+  }
 }
