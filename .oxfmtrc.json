@@ -1,0 +1,6 @@
+{
+  "printWidth": 90,
+  "sortImports": {},
+  "sortTailwindcss": {},
+  "ignorePatterns": ["next-env.d.ts", ".next", "package-lock.json"]
+}
