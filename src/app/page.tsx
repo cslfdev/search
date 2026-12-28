@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { Home } from "@/features/home/Home";
+import { ResultLoading } from "@/features/results/ResultLoading";
 import { SearchResults } from "@/features/results/SearchResults";
 import { SiteHeader } from "@/features/results/SiteHeader";
 import { MAX_QUERY_LENGTH } from "@/lib/site";
@@ -28,7 +30,9 @@ export default async function SearchPage({ searchParams }: PageProps) {
       <SiteHeader query={query} />
       <main className="relative min-h-0 flex-1">
         <h1 className="sr-only">Results for {query}</h1>
-        <SearchResults query={query} />
+        <Suspense key={query} fallback={<ResultLoading />}>
+          <SearchResults query={query} />
+        </Suspense>
       </main>
     </div>
   );
