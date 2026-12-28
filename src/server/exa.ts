@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { cleanTitle } from "@/lib/source";
 import { config } from "@/server/config";
-import { SEARCH_PATH, searchRequest } from "@/server/exaRequests";
+import { CONTENTS_PATH, SEARCH_PATH, searchRequest } from "@/server/exaRequests";
 import { pictureSchema } from "@/server/picture";
 import { hasUsefulContent, removeRepeatedTitle } from "@/server/resultContent";
 
@@ -18,6 +18,10 @@ const searchResultSchema = z.object({
 });
 
 const searchResponseSchema = z.object({ results: z.array(searchResultSchema) });
+
+const contentsResponseSchema = z.object({
+  results: z.array(z.object({ summary: z.string().nullish() })),
+});
 
 export type SearchResult = {
   url: string;
@@ -97,4 +101,22 @@ export async function searchWeb(query: string): Promise<SearchResult[]> {
       };
     })
     .filter(({ pageText }) => hasUsefulContent(pageText));
+}
+
+export async function summarizePage(url: string, query: string) {
+  const instructions = [
+    `Answer this search using only the page: "${query}".`,
+    "Start with the answer, and keep exact steps, numbers and names.",
+    "Write plain sentences without markdown.",
+    "If the page does not contain an answer, say so in one sentence.",
+  ].join(" ");
+
+  const { results } = await callExa(
+    CONTENTS_PATH,
+    { urls: [url], summary: { query: instructions } },
+    contentsResponseSchema,
+  );
+  const summary = results[0]?.summary?.trim();
+  if (!summary) throw new ExaError("Exa could not summarize this page.");
+  return summary;
 }
