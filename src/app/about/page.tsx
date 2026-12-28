@@ -84,7 +84,7 @@ const STEPS: Step[] = [
       <>
         The same response holds the text of each page in <Code>text</Code>, up to{" "}
         {MAX_PAGE_CHARACTERS.toLocaleString("en-US")} characters per page. If a page has a
-        preview picture, its address is in <Code>image</Code>, and the server loads the
+        preview picture, its address is in <Code>image</Code>, and your browser loads the
         picture from there.
       </>
     ),

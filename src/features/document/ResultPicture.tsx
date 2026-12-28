@@ -14,7 +14,8 @@ export function ResultPicture({ url }: { url: string }) {
       alt=""
       width={1200}
       height={630}
-      sizes="(width >= 52rem) 48rem, 100vw"
+      unoptimized
+      referrerPolicy="no-referrer"
       className="result-picture"
       data-fit={fit}
       onLoad={(event) => setFit(pictureFit(event.currentTarget))}
