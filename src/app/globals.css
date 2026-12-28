@@ -44,6 +44,9 @@
 
 @layer base {
   :root {
+    --sources-width: 17rem;
+    --tools-width: 7rem;
+    --page-columns: var(--sources-width) minmax(0, 1fr) var(--tools-width);
     --search-field: #1f232a;
     --selection: #e4e7ec;
     --selection-ink: #16242b;
@@ -87,7 +90,86 @@
   }
 }
 
+@utility page-column {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
 @layer components {
+  .stage {
+    border-bottom: 1px solid var(--color-base-300);
+  }
+
+  .feed {
+    height: 100%;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .feed-page {
+    --sheet: #22272f;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .document {
+    --card-inset: 1.25rem;
+    overflow: clip;
+    border-radius: 1.25rem;
+    background-color: var(--sheet, var(--color-base-200));
+
+    @media (width >= 40rem) {
+      --card-inset: 2.5rem;
+    }
+
+    > * {
+      padding: 1.5rem var(--card-inset);
+    }
+  }
+
+  .document > .masthead {
+    padding: 0;
+  }
+
+  .marked-title {
+    position: relative;
+    padding: var(--card-inset) var(--card-inset) 0.75rem;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+
+    a {
+      padding-inline: 0.3em;
+      border-radius: 0.15em;
+      background-color: var(--pen);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      color: var(--pen-ink);
+      transition: background-color 150ms ease-out;
+
+      &:hover {
+        background-color: color-mix(in oklab, var(--pen) 75%, white);
+      }
+    }
+  }
+
   .wordmark {
     display: inline-block;
     color: var(--stage-ink);
