@@ -1,9 +1,15 @@
 import { expect, it } from "vitest";
 
-import { cleanTitle, formatPublishedDate, formatSite } from "@/lib/source";
+import { cleanTitle, faviconPath, formatPublishedDate, formatSite } from "@/lib/source";
 
 it("shows the site without www", () => {
   expect(formatSite("https://www.example.com/a?b=c")).toBe("example.com");
+});
+
+it("asks our own server for the icon", () => {
+  expect(faviconPath("https://www.example.com/a?b=c")).toBe(
+    "/api/favicon?host=www.example.com",
+  );
 });
 
 it("shows month and year, and skips unusable dates", () => {

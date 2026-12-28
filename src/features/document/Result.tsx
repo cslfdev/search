@@ -1,4 +1,5 @@
 import { Markdown } from "@/features/document/Markdown";
+import { SourceIcon } from "@/features/document/SourceIcon";
 import { formatPublishedDate, formatSite } from "@/lib/source";
 import type { SearchResult } from "@/server/exa";
 
@@ -22,6 +23,7 @@ export function Result({ result, position }: ResultProps) {
             </header>
             <div className="result-bar">
               <div className="flex min-w-0 items-center gap-3 text-base leading-snug">
+                <SourceIcon url={url} />
                 <div className="min-w-0">
                   <p className="truncate font-semibold">{formatSite(url)}</p>
                   {date && <p className="text-secondary text-sm">{date}</p>}

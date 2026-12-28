@@ -3,6 +3,7 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 
 import { Result } from "@/features/document/Result";
+import { SourceIcon } from "@/features/document/SourceIcon";
 import { usePager } from "@/features/results/usePager";
 import { penAt } from "@/lib/site";
 import { formatSite } from "@/lib/source";
@@ -36,6 +37,7 @@ export function ResultFeed({ results }: ResultFeedProps) {
                 onClick={() => goTo(index)}
                 className="source-button"
               >
+                <SourceIcon url={result.url} />
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">
                     {formatSite(result.url)}

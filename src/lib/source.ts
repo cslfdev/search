@@ -33,6 +33,10 @@ export function cleanTitle(title: string, url: string) {
   return text;
 }
 
+export function faviconPath(url: string) {
+  return `/api/favicon?${new URLSearchParams({ host: new URL(url).hostname })}`;
+}
+
 export function formatPublishedDate(date?: string) {
   if (!date) return undefined;
   const parsed = new Date(date);
