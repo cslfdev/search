@@ -46,6 +46,7 @@
   :root {
     --selection: #e4e7ec;
     --selection-ink: #16242b;
+    --stage-ink: #ffffff;
   }
 
   ::selection {
@@ -60,5 +61,16 @@
 
   button:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+@layer components {
+  .wordmark {
+    display: inline-block;
+    color: var(--stage-ink);
+    white-space: nowrap;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
   }
 }
