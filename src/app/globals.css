@@ -44,6 +44,7 @@
 
 @layer base {
   :root {
+    --bar-height: 4.25rem;
     --sources-width: 17rem;
     --tools-width: 7rem;
     --page-columns: var(--sources-width) minmax(0, 1fr) var(--tools-width);
@@ -104,6 +105,16 @@
 @layer components {
   .stage {
     border-bottom: 1px solid var(--color-base-300);
+  }
+
+  .sources-pane {
+    @media (width >= 64rem) {
+      border-right: 1px solid var(--color-base-300);
+    }
+  }
+
+  .tools-pane {
+    border-top: 1px solid var(--color-base-300);
   }
 
   .feed {
@@ -245,6 +256,37 @@
     }
   }
 
+  .source-button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.75rem;
+    width: 100%;
+    padding: 0.625rem 0.5rem;
+    border-radius: 0.625rem;
+    line-height: 1.35;
+    text-align: left;
+    transition: background-color 150ms ease-out;
+
+    &:hover {
+      background-color: var(--color-base-200);
+    }
+
+    &[aria-current] {
+      background-color: var(--pen);
+      color: var(--pen-ink);
+    }
+  }
+
+  .source-title {
+    color: var(--color-secondary);
+    font-size: 0.875rem;
+
+    [aria-current] > * > & {
+      color: inherit;
+    }
+  }
+
   .pen-button {
     display: inline-flex;
     align-items: center;
@@ -265,6 +307,37 @@
 
     &:hover {
       background-color: color-mix(in oklab, var(--pen) 82%, var(--pen-ink));
+    }
+  }
+
+  .page-button {
+    background-color: var(--sheet, var(--color-base-100));
+
+    &:hover:not(:disabled) {
+      background-color: color-mix(
+        in oklab,
+        currentColor 12%,
+        var(--sheet, var(--color-base-100))
+      );
+    }
+  }
+
+  .page-button {
+    --sheet: var(--color-base-300);
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 999px;
+    transition: background-color 150ms ease-out;
+
+    @media (width >= 64rem) {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    &:disabled {
+      color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
     }
   }
 

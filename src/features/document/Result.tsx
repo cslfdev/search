@@ -2,9 +2,9 @@ import { Markdown } from "@/features/document/Markdown";
 import { formatPublishedDate, formatSite } from "@/lib/source";
 import type { SearchResult } from "@/server/exa";
 
-type ResultProps = { result: SearchResult };
+type ResultProps = { result: SearchResult; position: string };
 
-export function Result({ result }: ResultProps) {
+export function Result({ result, position }: ResultProps) {
   const { url, title, publishedDate, pageText } = result;
   const date = formatPublishedDate(publishedDate);
 
@@ -31,6 +31,10 @@ export function Result({ result }: ResultProps) {
             <Markdown text={pageText} pageUrl={url} />
           </div>
         </div>
+      </div>
+
+      <div className="tools-pane flex h-(--bar-height) items-center px-5 tabular-nums sm:px-8 lg:hidden">
+        {position}
       </div>
     </article>
   );
