@@ -32,6 +32,12 @@ export function Home() {
           </li>
         ))}
       </ul>
+      <Link
+        href="/about"
+        className="text-secondary mt-12 underline-offset-4 hover:underline"
+      >
+        How it works
+      </Link>
     </main>
   );
 }
