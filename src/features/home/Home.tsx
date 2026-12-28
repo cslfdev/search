@@ -1,5 +1,15 @@
+import Link from "next/link";
+
 import { SearchForm } from "@/components/SearchForm";
 import { Wordmark } from "@/components/Wordmark";
+import { searchPath, type Pen } from "@/lib/site";
+
+const EXAMPLES: { query: string; pen: Pen }[] = [
+  { query: "How do I descale an espresso machine?", pen: "pink" },
+  { query: "Why do leaves change color in autumn?", pen: "aqua" },
+  { query: "Debounce a function in JavaScript", pen: "orange" },
+  { query: "How long do boiled eggs last in the fridge?", pen: "green" },
+];
 
 export function Home() {
   return (
@@ -10,6 +20,18 @@ export function Home() {
       <div className="mt-10 w-full">
         <SearchForm autoFocus />
       </div>
+      <ul
+        aria-label="Example searches"
+        className="mt-12 flex flex-wrap justify-center gap-3"
+      >
+        {EXAMPLES.map(({ query, pen }) => (
+          <li key={query} data-pen={pen}>
+            <Link href={searchPath(query)} prefetch={false} className="example">
+              {query}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

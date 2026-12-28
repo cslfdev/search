@@ -48,6 +48,28 @@
     --selection: #e4e7ec;
     --selection-ink: #16242b;
     --stage-ink: #ffffff;
+    --pen-ink: #16242b;
+    --pen-pink: #ee92b8;
+    --pen-aqua: #7accd8;
+    --pen-yellow: #ecd566;
+    --pen-green: #90cf8b;
+    --pen-orange: #e8ae65;
+  }
+
+  [data-pen="pink"] {
+    --pen: var(--pen-pink);
+  }
+  [data-pen="aqua"] {
+    --pen: var(--pen-aqua);
+  }
+  [data-pen="yellow"] {
+    --pen: var(--pen-yellow);
+  }
+  [data-pen="green"] {
+    --pen: var(--pen-green);
+  }
+  [data-pen="orange"] {
+    --pen: var(--pen-orange);
   }
 
   ::selection {
@@ -107,6 +129,20 @@
 
     input::-webkit-search-cancel-button {
       display: none;
+    }
+  }
+
+  .example {
+    display: block;
+    padding: 0.5rem 1rem;
+    border-radius: 1.25rem;
+    background-color: color-mix(in oklab, var(--pen) 18%, var(--color-base-100));
+    text-align: center;
+    transition: background-color 150ms ease-out;
+
+    &:hover {
+      background-color: var(--pen);
+      color: var(--pen-ink);
     }
   }
 }
