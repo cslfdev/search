@@ -5,6 +5,7 @@ import { config } from "@/server/config";
 import { SEARCH_PATH, searchRequest } from "@/server/exaRequests";
 import { hasUsefulContent, removeRepeatedTitle } from "@/server/resultContent";
 
+const ONE_DAY_IN_SECONDS = 60 * 60 * 24;
 const REQUEST_TIMEOUT_IN_MS = 30_000;
 
 const searchResultSchema = z.object({
@@ -52,6 +53,8 @@ async function callExa<Schema extends z.ZodType>(
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": config.EXA_KEY },
       body: JSON.stringify(body),
+      cache: "force-cache",
+      next: { revalidate: ONE_DAY_IN_SECONDS },
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_IN_MS),
     });
   } catch (cause) {
