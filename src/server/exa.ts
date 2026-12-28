@@ -8,6 +8,7 @@ const REQUEST_TIMEOUT_IN_MS = 30_000;
 const searchResultSchema = z.object({
   url: z.url({ protocol: /^https?$/ }),
   title: z.string().nullish(),
+  publishedDate: z.string().nullish(),
   text: z.string().nullish(),
 });
 
@@ -16,6 +17,7 @@ const searchResponseSchema = z.object({ results: z.array(searchResultSchema) });
 export type SearchResult = {
   url: string;
   title: string;
+  publishedDate?: string;
   pageText: string;
 };
 
@@ -77,6 +79,7 @@ export async function searchWeb(query: string): Promise<SearchResult[]> {
   return results.map((result) => ({
     url: result.url,
     title: result.title?.trim() || result.url,
+    publishedDate: result.publishedDate ?? undefined,
     pageText: result.text ?? "",
   }));
 }

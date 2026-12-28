@@ -1,9 +1,11 @@
+import { formatPublishedDate, formatSite } from "@/lib/source";
 import type { SearchResult } from "@/server/exa";
 
 type ResultProps = { result: SearchResult };
 
 export function Result({ result }: ResultProps) {
-  const { url, title, pageText } = result;
+  const { url, title, publishedDate, pageText } = result;
+  const date = formatPublishedDate(publishedDate);
 
   return (
     <article className="flex h-full flex-col lg:grid lg:grid-cols-(--page-columns) lg:grid-rows-1">
@@ -17,6 +19,14 @@ export function Result({ result }: ResultProps) {
                 </a>
               </h2>
             </header>
+            <div className="result-bar">
+              <div className="flex min-w-0 items-center gap-3 text-base leading-snug">
+                <div className="min-w-0">
+                  <p className="truncate font-semibold">{formatSite(url)}</p>
+                  {date && <p className="text-secondary text-sm">{date}</p>}
+                </div>
+              </div>
+            </div>
             <div className="whitespace-pre-line">{pageText}</div>
           </div>
         </div>
