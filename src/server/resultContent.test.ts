@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 
-import { removeRepeatedTitle } from "@/server/resultContent";
+import { hasUsefulContent, removeRepeatedTitle } from "@/server/resultContent";
 
 it("removes the title from the start of the page only", () => {
   expect(removeRepeatedTitle("Eggs\n\n# Eggs\n\nBoil them.\n\nEggs", "Eggs")).toBe(
@@ -27,4 +27,11 @@ it("removes the full title and a heading that shortens it", () => {
 
 it("keeps a first line that has only symbols", () => {
   expect(removeRepeatedTitle("```\ncode\n```", "???")).toBe("```\ncode\n```");
+});
+
+it("finds results without enough text to be useful", () => {
+  expect(hasUsefulContent("")).toBe(false);
+  expect(hasUsefulContent("Enable cookies")).toBe(false);
+  expect(hasUsefulContent("a".repeat(299))).toBe(false);
+  expect(hasUsefulContent("a".repeat(300))).toBe(true);
 });
