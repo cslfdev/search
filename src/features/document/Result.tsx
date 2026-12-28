@@ -1,4 +1,5 @@
 import { Markdown } from "@/features/document/Markdown";
+import { ResultPicture } from "@/features/document/ResultPicture";
 import { SourceIcon } from "@/features/document/SourceIcon";
 import { formatPublishedDate, formatSite } from "@/lib/source";
 import type { SearchResult } from "@/server/exa";
@@ -6,7 +7,7 @@ import type { SearchResult } from "@/server/exa";
 type ResultProps = { result: SearchResult; position: string };
 
 export function Result({ result, position }: ResultProps) {
-  const { url, title, publishedDate, pageText } = result;
+  const { url, title, publishedDate, pictureUrl, pageText } = result;
   const date = formatPublishedDate(publishedDate);
 
   return (
@@ -15,6 +16,7 @@ export function Result({ result, position }: ResultProps) {
         <div className="page-column pt-8 pb-10 lg:pt-10 lg:pb-16">
           <div className="document text-lg leading-relaxed">
             <header className="masthead">
+              {pictureUrl && <ResultPicture url={pictureUrl} />}
               <h2 className="marked-title">
                 <a href={url} target="_blank" rel="noreferrer">
                   {title}

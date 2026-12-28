@@ -173,6 +173,11 @@
     overflow-wrap: anywhere;
     text-wrap: balance;
 
+    .result-picture + & {
+      margin-top: -0.7em;
+      padding-top: 0;
+    }
+
     a {
       padding-inline: 0.3em;
       border-radius: 0.15em;
@@ -185,6 +190,20 @@
       &:hover {
         background-color: color-mix(in oklab, var(--pen) 75%, white);
       }
+    }
+  }
+
+  .result-picture {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 2;
+    background-color: var(--color-base-300);
+    object-fit: cover;
+
+    &[data-fit="whole"] {
+      padding-block: 2rem;
+      object-fit: scale-down;
     }
   }
 

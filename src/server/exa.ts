@@ -3,6 +3,7 @@ import { z } from "zod";
 import { cleanTitle } from "@/lib/source";
 import { config } from "@/server/config";
 import { SEARCH_PATH, searchRequest } from "@/server/exaRequests";
+import { pictureSchema } from "@/server/picture";
 import { hasUsefulContent, removeRepeatedTitle } from "@/server/resultContent";
 
 const ONE_DAY_IN_SECONDS = 60 * 60 * 24;
@@ -13,6 +14,7 @@ const searchResultSchema = z.object({
   title: z.string().nullish(),
   publishedDate: z.string().nullish(),
   text: z.string().nullish(),
+  image: pictureSchema,
 });
 
 const searchResponseSchema = z.object({ results: z.array(searchResultSchema) });
@@ -21,6 +23,7 @@ export type SearchResult = {
   url: string;
   title: string;
   publishedDate?: string;
+  pictureUrl?: string;
   pageText: string;
 };
 
@@ -89,6 +92,7 @@ export async function searchWeb(query: string): Promise<SearchResult[]> {
         url: result.url,
         title,
         publishedDate: result.publishedDate ?? undefined,
+        pictureUrl: result.image,
         pageText: removeRepeatedTitle(result.text ?? "", fullTitle),
       };
     })
