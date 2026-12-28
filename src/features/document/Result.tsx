@@ -1,3 +1,4 @@
+import { Markdown } from "@/features/document/Markdown";
 import { formatPublishedDate, formatSite } from "@/lib/source";
 import type { SearchResult } from "@/server/exa";
 
@@ -27,7 +28,7 @@ export function Result({ result }: ResultProps) {
                 </div>
               </div>
             </div>
-            <div className="whitespace-pre-line">{pageText}</div>
+            <Markdown text={pageText} pageUrl={url} />
           </div>
         </div>
       </div>

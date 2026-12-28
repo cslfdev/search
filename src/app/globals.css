@@ -170,6 +170,10 @@
     }
   }
 
+  .sheet {
+    --surface: #282d37;
+  }
+
   .document > .result-bar {
     position: sticky;
     z-index: 1;
@@ -262,5 +266,78 @@
     &:hover {
       background-color: color-mix(in oklab, var(--pen) 82%, var(--pen-ink));
     }
+  }
+
+  .page-text {
+    overflow-wrap: break-word;
+
+    > * + * {
+      margin-top: 1rem;
+    }
+
+    h3 {
+      padding-top: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.75rem;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li::marker {
+      font-weight: 700;
+    }
+
+    li + li,
+    li > * + * {
+      margin-top: 0.375rem;
+    }
+
+    blockquote {
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      background-color: var(--surface);
+    }
+
+    .table {
+      background-color: var(--surface);
+      font-size: 1rem;
+    }
+
+    .table th {
+      color: var(--color-base-content);
+    }
+
+    :not(pre) > code {
+      padding: 0.1em 0.3em;
+      border-radius: 0.25rem;
+      background-color: var(--surface);
+      font-size: 0.875em;
+    }
+  }
+
+  .code-block pre {
+    overflow-x: auto;
+    padding: 1.125rem 1.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--surface) !important;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 }
